@@ -4,13 +4,13 @@ import com.qa.gorest.base.BaseTest;
 import com.qa.gorest.client.RestClient;
 import com.qa.gorest.constants.APIConstants;
 import com.qa.gorest.constants.APIHttpStatus;
+import com.qa.gorest.utils.JsonPathValidator;
 import io.restassured.response.Response;
+import org.testng.Assert;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
 import java.util.HashMap;
 import java.util.Map;
-
-import static org.hamcrest.Matchers.equalTo;
 
 public class GetUserTest extends BaseTest {
 
@@ -31,7 +31,9 @@ public class GetUserTest extends BaseTest {
     public void getSpecificUser(){
         Response response = client.get(APIConstants.GOREST_ENDPOINT+"/"+8301752,true,true);
         response.then().assertThat().statusCode(APIHttpStatus.OK_200.getCode());
-        response.then().assertThat().body("id",equalTo(8301752));
+        //response.then().assertThat().body("id",equalTo(8301752));
+        int id = JsonPathValidator.read(response,"id");
+        Assert.assertEquals(id, 8301752);
     }
 
     @Test(priority = 1)

@@ -7,4 +7,5 @@ public class APIConstants {
     public static final String GET_FLIGHT_DATA = "/v1/shopping/flight-destinations";
     public static final String CIRCUIT_ENDPOINT = "/api/f1";
     public static final String GET_BIN_ENDPOINT = "/get";
+    public static final String GOREST_TEST_DATA_SHEET = "user";
 }

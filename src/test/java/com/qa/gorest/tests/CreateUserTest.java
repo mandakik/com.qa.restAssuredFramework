@@ -5,6 +5,7 @@ import com.qa.gorest.client.RestClient;
 import com.qa.gorest.constants.APIConstants;
 import com.qa.gorest.constants.APIHttpStatus;
 import com.qa.gorest.pojo.User;
+import com.qa.gorest.utils.ExcelUtils;
 import com.qa.gorest.utils.StringUtils;
 import io.restassured.response.Response;
 import org.testng.annotations.BeforeMethod;
@@ -32,7 +33,13 @@ public class CreateUserTest extends BaseTest {
                 {"Gauri","Female","Active"}
         };
     }
-    @Test(dataProvider="getTestData")
+
+    @DataProvider
+    public Object[][] getTestDataFromExcel(){
+        return ExcelUtils.getSheetTestData(APIConstants.GOREST_TEST_DATA_SHEET);
+    }
+
+    @Test(dataProvider="getTestDataFromExcel")
     public void createUser(String name, String gender, String status){
 
         User user1 = new User(name, StringUtils.createRandomEmailID(),gender,status);

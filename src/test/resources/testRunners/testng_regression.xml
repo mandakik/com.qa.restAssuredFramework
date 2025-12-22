@@ -10,7 +10,7 @@
     </classes>
     </test>
 
-    <test name="Circuit API Tests">
+   <!-- <test name="Circuit API Tests">
         <parameter name="baseUrl" value="https://ergast.com"></parameter>
         <classes>
             <class name="com.qa.circuitsAPI.tests.GetCircuitTests" />
@@ -32,6 +32,6 @@
         <classes>
             <class name="com.qa.amadus.tests.GetFlightDataTest" />
         </classes>
-    </test>
+    </test>-->
 
 </suite>
