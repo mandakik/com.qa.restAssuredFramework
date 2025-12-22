@@ -2,6 +2,8 @@ package com.qa.gorest.tests;
 
 import com.qa.gorest.base.BaseTest;
 import com.qa.gorest.client.RestClient;
+import com.qa.gorest.constants.APIConstants;
+import com.qa.gorest.constants.APIHttpStatus;
 import com.qa.gorest.pojo.User;
 import com.qa.gorest.utils.StringUtils;
 import io.restassured.response.Response;
@@ -27,10 +29,10 @@ public class CreateUserTest extends BaseTest {
         User user1 = new User("Atreya", StringUtils.createRandomEmailID(),"male","Active");
         Map<String,String> headers = new HashMap<>();
         headers.put("Content-Type","application/json");
-        Response response = client.post("/public/v2/users","json",user1, headers, true,true);
+        Response response = client.post(APIConstants.GOREST_ENDPOINT,"json",user1, headers, true,true);
         response.then().log().all()
                 .assertThat()
-                .statusCode(201)
+                .statusCode(APIHttpStatus.CREATED_201.getCode())
                 .and()
                 .body("id",is(notNullValue()));
     }

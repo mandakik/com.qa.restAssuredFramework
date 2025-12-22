@@ -2,6 +2,8 @@ package com.qa.gorest.tests;
 
 import com.qa.gorest.base.BaseTest;
 import com.qa.gorest.client.RestClient;
+import com.qa.gorest.constants.APIConstants;
+import com.qa.gorest.constants.APIHttpStatus;
 import io.restassured.response.Response;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
@@ -19,16 +21,16 @@ public class GetUserTest extends BaseTest {
 
     @Test(priority = 3)
     public void getAllUsers(){
-        Response response = client.get("/public/v2/users",true,true);
-        response.then().assertThat().statusCode(200);
+        Response response = client.get(APIConstants.GOREST_ENDPOINT,true,true);
+        response.then().assertThat().statusCode(APIHttpStatus.OK_200.getCode());
         //List<Integer> userIds = response.jsonPath().getList("id");
         //JsonPath.read(response.asString(),"id");
     }
 
     @Test(priority = 2)
     public void getSpecificUser(){
-        Response response = client.get("/public/v2/users/"+8301752,true,true);
-        response.then().assertThat().statusCode(200);
+        Response response = client.get(APIConstants.GOREST_ENDPOINT+"/"+8301752,true,true);
+        response.then().assertThat().statusCode(APIHttpStatus.OK_200.getCode());
         response.then().assertThat().body("id",equalTo(8301752));
     }
 
@@ -39,7 +41,7 @@ public class GetUserTest extends BaseTest {
 
         Map<String, Object> queries = new HashMap<>();
         queries.put("name","Mandakini");
-        Response response = client.get("/public/v2/users",headers,queries,true, true);
-        response.then().assertThat().statusCode(200);
+        Response response = client.get(APIConstants.GOREST_ENDPOINT,headers,queries,true, true);
+        response.then().assertThat().statusCode(APIHttpStatus.OK_200.getCode());
     }
 }

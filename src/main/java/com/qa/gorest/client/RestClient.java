@@ -1,5 +1,6 @@
 package com.qa.gorest.client;
 
+import com.qa.gorest.constants.APIHttpStatus;
 import com.qa.gorest.frameworkExceptions.APIFrameworkException;
 import io.restassured.RestAssured;
 import io.restassured.builder.RequestSpecBuilder;
@@ -58,7 +59,7 @@ public class RestClient {
                 .formParam("client_secret", client_secret)
                 .when()
                 .post(serviceUrl)
-                .then().assertThat().statusCode(200).and().extract().path("access_token");
+                .then().assertThat().statusCode(APIHttpStatus.OK_200.getCode()).and().extract().path("access_token");
         return access_token;
     }
 
