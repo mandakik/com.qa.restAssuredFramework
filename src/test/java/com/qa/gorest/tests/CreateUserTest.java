@@ -8,6 +8,7 @@ import com.qa.gorest.pojo.User;
 import com.qa.gorest.utils.StringUtils;
 import io.restassured.response.Response;
 import org.testng.annotations.BeforeMethod;
+import org.testng.annotations.DataProvider;
 import org.testng.annotations.Test;
 
 import java.util.HashMap;
@@ -23,10 +24,18 @@ public class CreateUserTest extends BaseTest {
         client = new RestClient(prop, baseUrl);
     }
 
-    @Test
-    public void createUser(){
+    @DataProvider
+    public Object[][] getTestData(){
+        return new Object[][] {
+            {"Atreya", "male", "Active"},
+                {"Prathamesh","male","Inactive"},
+                {"Gauri","Female","Active"}
+        };
+    }
+    @Test(dataProvider="getTestData")
+    public void createUser(String name, String gender, String status){
 
-        User user1 = new User("Atreya", StringUtils.createRandomEmailID(),"male","Active");
+        User user1 = new User(name, StringUtils.createRandomEmailID(),gender,status);
         Map<String,String> headers = new HashMap<>();
         headers.put("Content-Type","application/json");
         Response response = client.post(APIConstants.GOREST_ENDPOINT,"json",user1, headers, true,true);
