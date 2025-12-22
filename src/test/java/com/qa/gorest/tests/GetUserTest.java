@@ -1,4 +1,45 @@
 package com.qa.gorest.tests;
 
-public class GetUserTest {
+import com.qa.gorest.base.BaseTest;
+import com.qa.gorest.client.RestClient;
+import io.restassured.response.Response;
+import org.testng.annotations.BeforeMethod;
+import org.testng.annotations.Test;
+import java.util.HashMap;
+import java.util.Map;
+
+import static org.hamcrest.Matchers.equalTo;
+
+public class GetUserTest extends BaseTest {
+
+    @BeforeMethod
+    public void setUpClient(){
+        client = new RestClient(prop, baseUrl);
+    }
+
+    @Test(priority = 3)
+    public void getAllUsers(){
+        Response response = client.get("/public/v2/users",true,true);
+        response.then().assertThat().statusCode(200);
+        //List<Integer> userIds = response.jsonPath().getList("id");
+        //JsonPath.read(response.asString(),"id");
+    }
+
+    @Test(priority = 2)
+    public void getSpecificUser(){
+        Response response = client.get("/public/v2/users/"+8301752,true,true);
+        response.then().assertThat().statusCode(200);
+        response.then().assertThat().body("id",equalTo(8301752));
+    }
+
+    @Test(priority = 1)
+    public void getUsersWithQueryParam(){
+        Map<String, String> headers = new HashMap<>();
+        headers.put("Content-Type","application/json");
+
+        Map<String, Object> queries = new HashMap<>();
+        queries.put("name","Mandakini");
+        Response response = client.get("/public/v2/users",headers,queries,true, true);
+        response.then().assertThat().statusCode(200);
+    }
 }

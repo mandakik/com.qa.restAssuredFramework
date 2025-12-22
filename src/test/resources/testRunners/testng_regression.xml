@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd">
+
+<suite name="API Regression Suite" thread-count="1" parallel="tests" verbose="4">
+    <test name="Go Rest API Tests">
+    <parameter name="baseUrl" value="https://gorest.co.in"></parameter>
+    <classes>
+        <class name="com.qa.gorest.tests.CreateUserTest" />
+        <class name="com.qa.gorest.tests.GetUserTest" />
+    </classes>
+    </test>
+
+    <test name="Circuit API Tests">
+        <parameter name="baseUrl" value="https://ergast.com"></parameter>
+        <classes>
+            <class name="com.qa.circuitsAPI.tests.GetCircuitTests" />
+        </classes>
+    </test>
+
+    <test name="HttpBin API Tests">
+        <parameter name="baseUrl" value="http://httpbin.org"></parameter>
+        <classes>
+            <class name="com.qa.httpbin.tests.GetBeansTest" />
+        </classes>
+    </test>
+
+    <test name="Amadus API Tests">
+        <parameter name="baseUrl" value="https://test.api.amadeus.com"></parameter>
+        <parameter name="grant_type" value="client_credentials"></parameter>
+        <parameter name="client_id" value="ANw5IwJHDwjkg6JpFe3iqM5V2NqGCD60"></parameter>
+        <parameter name="client_secret" value="CoSpe3ofLyfAKwED"></parameter>
+        <classes>
+            <class name="com.qa.amadus.tests.GetFlightDataTest" />
+        </classes>
+    </test>
+
+</suite>
