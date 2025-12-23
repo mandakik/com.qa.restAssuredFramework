@@ -33,7 +33,7 @@ public class ConfigManager {
                         ip = new FileInputStream(Objects.requireNonNull(getClass().getClassLoader().getResource("config/stage.config.properties")).getFile());
                         break;
                     default:
-                        throw new APIFrameworkException("Correct Environment is not provided");
+                        throw new APIFrameworkException("Incorrect Environment is provided");
                 }
             }
         }catch (FileNotFoundException e){
