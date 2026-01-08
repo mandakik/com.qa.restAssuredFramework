@@ -2,6 +2,11 @@
 <!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd">
 
 <suite name="API Regression Suite" thread-count="1" parallel="tests" verbose="4">
+    
+    <listeners>
+        <listener class-name="com.qa.gorest.listeners.ExtentReporterNG"></listener>    
+    </listeners>
+    
     <test name="Go Rest API Tests">
     <parameter name="baseUrl" value="https://gorest.co.in"></parameter>
     <classes>
